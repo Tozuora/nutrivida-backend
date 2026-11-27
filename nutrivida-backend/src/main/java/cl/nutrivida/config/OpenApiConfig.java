@@ -1,0 +1,10 @@
+package cl.nutrivida.config;
+import io.swagger.v3.oas.models.*;
+import io.swagger.v3.oas.models.info.*;
+import io.swagger.v3.oas.models.security.*;
+import org.springframework.context.annotation.*;
+@Configuration public class OpenApiConfig {
+ @Bean OpenAPI api(){return new OpenAPI().info(new Info().title("NutriVida API").version("1.0").description("API de servicios, pacientes, consultas y autenticación"))
+ .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
+ .components(new Components().addSecuritySchemes("bearerAuth",new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")));}
+}
